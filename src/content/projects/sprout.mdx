@@ -1,0 +1,100 @@
+---
+title: Sprout
+kind: product
+summary: A management platform for preschools in Singapore. Staff run the centre from a web portal, teachers check children in and write observations from an app, and families follow their child's day in their own, all on one backend.
+status: Building
+stage: building
+period: 2026 – now
+role: Designing and building it
+stack: [Go, ConnectRPC, gRPC, PostgreSQL, sqlc, River, TypeScript, React, Swift, SwiftUI, Kotlin, Jetpack Compose, Firebase Auth, Claude API, Gemini, GitHub Actions]
+logo: /logos/sprout.png
+order: 4
+---
+import ArchDiagram from '../../components/ArchDiagram.astro';
+
+> Sprout is in development and the code is private, so this covers what it does and how it's built.
+
+## What it is
+
+A preschool runs on small records: who came in and who picked them up, what they ate, a fall in the playground, a photo of the block tower, a consent slip, this month's invoice. Teachers make those records at the door or on the classroom floor, the office needs them to add up, and parents want to see their part of it.
+
+Sprout keeps all of it on one child's record and gives each group its own way in: a web portal for staff, a teacher app, and Sprout Family for parents.
+
+## What's in it
+
+- **Attendance and check-in.** Teachers mark a class from the roster at the door, with a photo at check-in if the centre asks for one, and record who picked the child up.
+- **Portfolio and observations.** Photos and videos are uploaded in bulk, tagged to children and approved before a family sees them. Observations and termly checklists build up to a learning report.
+- **Daily care and centre log.** Meals, naps and temperature through the day, plus incidents, illnesses and follow-ups.
+- **Families.** Conversations with teachers, announcements and a calendar that can ask for a reply, forms, photo consent and meeting bookings.
+- **Running the centre.** Enrolment from first enquiry to offer, staff and access, billing with subsidies and PayNow QR codes on invoices, reports, and an activity log of who changed what.
+- **Help with writing.** A teacher can draft an observation from a few photos and a one-line note, or speak a note in mixed English and Mandarin and get plain English back. Both are off until the school's owner turns them on.
+
+## How it's built
+
+The API contract is a set of protobuf files. One Go server implements them with ConnectRPC, which speaks JSON and gRPC on the same port, and the TypeScript, Swift and Kotlin clients are generated from the same files, about 280 RPCs in all. CI fails if any generated client is out of date or a change would break an existing one.
+
+<ArchDiagram
+  caption="Sprout: one contract, a portal and two apps, one database"
+  layers={[
+    { label: 'People', nodes: [
+      { id: 'portal', t: 'Staff portal', s: 'React, static app', k: 'client' },
+      { id: 'teacher', t: 'Teacher app', s: 'SwiftUI · Compose\nphone and tablet', k: 'client' },
+      { id: 'family', t: 'Sprout Family', s: 'SwiftUI · Compose\nparents only', k: 'client' },
+      { id: 'fb', t: 'Firebase Auth', s: 'sign-in for staff\nand parents', k: 'ext' },
+    ] },
+    { label: 'Backend', group: true, nodes: [
+      { id: 'api', t: 'API', s: 'Go · ConnectRPC\n~280 RPCs' },
+      { id: 'worker', t: 'Worker', s: 'Go · River jobs\nmedia, imports, push', k: 'job' },
+    ] },
+    { label: 'Data and services', nodes: [
+      { id: 's3', t: 'Object storage', s: 'private bucket,\nshort-lived links', k: 'data' },
+      { id: 'pg', t: 'PostgreSQL', s: 'row-level security\n+ job queue', k: 'data' },
+      { id: 'ai', t: 'AI providers', s: 'drafts and speech,\nswappable', k: 'ext' },
+    ] },
+  ]}
+  edges={[
+    ['portal', 'api', 'JSON'], ['teacher', 'api', 'protobuf'], ['family', 'api'], ['family', 'fb'],
+    ['api', 'pg', 'SQL'], ['api', 's3', 'presign'], ['api', 'ai', 'drafts, speech'],
+    ['worker', 'pg', 'jobs'], ['worker', 's3', 'clean copies'],
+  ]}
+/>
+
+The API and the worker are the same Go binary started two ways. Slow work, like re-encoding a video, goes through a queue in PostgreSQL (River), so there's no second datastore to run. The apps are native on both platforms: iOS sets the design and Android follows it screen by screen.
+
+## Decisions worth explaining
+
+### The database enforces who sees what
+
+Many schools share one database, and children's records must never cross between them. Every table that belongs to a school has PostgreSQL row-level security forced on, so a query that forgets to say which school it's for returns nothing instead of everything. A test reads the schema itself and fails if a new table arrives without it.
+
+### Parents get their own database role
+
+A parent isn't a member of staff with fewer permissions. Parent requests run under a separate database role that can read only their own children's rows, and only the columns it was given. It can add a few things, like a reply or a form answer, each one granted deliberately and tested. The Android build backs this up: the parent app doesn't include the staff client, so a call to a staff service wouldn't compile.
+
+### Sensitive fields are encrypted before they're stored
+
+Birth certificate numbers, dates of birth, medical details and contact details are encrypted in the Go server with a key per school, so a leaked database dump doesn't show them. Each value is bound to its row and column, and one copied onto another child's record fails to decrypt instead of showing the wrong child's allergies. The cost is that SQL can't search those fields: finding a parent by phone works only on the full number.
+
+### AI drafts, teachers decide
+
+Before a note goes to a model, every name on the centre's roll is replaced with a placeholder, and photos go as small thumbnails with their metadata removed. The server suggests which children to tag, never the model. A draft that comes back in the wrong shape is thrown away, and nothing is saved until the teacher saves it. Masking isn't complete anonymity, since the photos still show faces, which is why the choice to turn it on sits with the school's owner.
+
+Speech takes one more step. The speech service hears the recording and gets names as spelling hints, but the model that tidies the transcript into English sees only placeholders. Sprout never stores the audio, the original wording is kept beside the tidied English, and a fuzz test runs 600 random transcripts through the masking to check that no child's name survives.
+
+### Unfinished notes follow the teacher
+
+Teachers start a note on a phone and finish it at a desk, often on a shared device. Half-written notes are saved on the server, encrypted and visible only to their author, instead of in the browser where the next person could find them.
+
+### Parts can be switched off
+
+Not every school needs billing or enrolment. Each RPC is listed as core or as belonging to a module, a test fails if a new one isn't, and one check on the server refuses calls to a module the school doesn't have. Switching a module off hides its data and never deletes it.
+
+## Making sure it doesn't break
+
+The Go tests run against a real PostgreSQL, including attempts to read another school's data that must come back empty. With the Swift and Kotlin suites there are over 1,000 tests. CI also builds the server images and smoke-tests them against a throwaway database.
+
+New schools start in pilot mode, where nothing is sent to parents, so staff can try everything with no risk of a stray message.
+
+## Where it's at
+
+Started at the end of November 2026. The portal and both apps run in a hosted test environment on test data, and the first round of user testing has already added albums, a children directory, staff profiles and replies on announcements. iOS is ahead, with Android catching up.
