@@ -37,3 +37,29 @@
   date: "2023-05-20"
   time: "3:27:54"
   band: "#3B2E63"
+# Billed as a half, shortened to 10K on the day.
+- id: garmin-sg-2026-10k
+  name: Garmin Run Asia Series Singapore
+  label: Singapore · 10K
+  distance: 10K
+  date: "2026-10-25"
+  time: "51:31"
+  band: "#0B6FA8"
+  strava: "20718246618"
+- id: garmin-my-2026-10k
+  name: Garmin Run Asia Series Malaysia
+  label: Putrajaya · 10K
+  distance: 10K
+  date: "2026-11-01"
+  time: "1:19:05"
+  band: "#0B6FA8"
+  strava: "20810158491"
+- id: shanghai-2026-full
+  name: Shanghai Marathon
+  label: Shanghai · 42K
+  distance: 42K
+  date: "2026-12-06"
+  time: "4:07:46"
+  band: "#A8322D"
+  pb: true
+  strava: "21244906793"

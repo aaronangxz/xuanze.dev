@@ -81,10 +81,7 @@ export const site = {
      * Upcoming races, soonest first. The first one that hasn't happened yet gets the "next up" card; past ones hide themselves.
      * `waLabel` shows the World Athletics label (Platinum, Gold, Elite) when the race has one.
      */
-    upcoming: [
-      { name: 'Garmin Run Marathon Series Singapore', city: 'Singapore', country: 'SG', distance: 'Half Marathon', km: '21.1 km', date: '2026-10-25', start: 'Marina Barrage' },
-      { name: 'Shanghai Marathon', city: 'Shanghai', country: 'CN', distance: 'Full Marathon', km: '42.195 km', date: '2026-12-06', start: 'The Bund', waLabel: 'Platinum' },
-    ] as {
+    upcoming: [] as {
       name: string; city: string; country: string; distance: 'Half Marathon' | 'Full Marathon' | string; km: string; date: string;
       start?: string; waLabel?: 'Platinum' | 'Gold' | 'Elite'; goal?: string;
     }[],

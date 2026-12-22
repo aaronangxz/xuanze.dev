@@ -59,7 +59,7 @@ const lifeSearch = [
   ...hotels.map((h, i) => ({ top: i >= hotels.length - 3 && !h.upcoming, cat: 'HOTEL', t: h.name, s: `${h.city} · ${h.visits.length > 1 ? `${h.visits.length} stays` : niceDay(h.visits[0].checkIn)}`, k: `hotel stay ${h.city} ${h.brand ?? ''} ${h.chain ?? ''}`, href: `/life/hotels/${h.slug}` })),
   ...[...allFlights].reverse().map((f) => ({ cat: 'FLIGHT', t: `${f.fromCity} → ${f.toCity}`, s: `${f.flight} · ${niceDay(f.date)}`, k: `flight ${f.from} ${f.to} ${f.airline} ${f.flight.replace(' ', '')} ${f.aircraft ?? ''}`, href: `/life/flights/${f.id}` })),
   ...travelRuns.map((r, i, all) => ({ top: i >= all.length - 2, cat: 'RUN', t: r.title, s: `${r.city} · ${r.km} km · ${niceDay(r.date)}`, k: `run running strava abroad ${r.city}`, city: r.city.toLowerCase().replace(/[^a-z0-9]+/g, '-') })),
-  ...races.map((r) => ({ cat: 'RACE', t: r.name, s: `${r.time}${r.pb ? ' · PB' : ''}`, k: `race run ${r.label} ${r.distance} half marathon`, sel: `#r-${r.id}` })),
+  ...races.map((r) => ({ cat: 'RACE', t: r.name, s: `${r.time}${r.pb ? ' · PB' : ''}`, k: `race run ${r.label} ${bibCat[r.distance] ?? r.distance} ${r.distance}`, sel: `#r-${r.id}` })),
   ...running.pbs.map((p) => ({ cat: 'PB', t: p.label, s: p.time, k: `personal best pb ${p.note}`, sel: '.pb-block' })),
   ...gear.map((g) => ({ cat: 'GEAR', t: g.name, s: g.retired ? `${g.kind} · retired` : g.kind, k: `gear ${g.kind} ${g.name}`, sel: `#g-${g.id}` })),
   ...(polaroids.length ? [{ cat: 'NOTE', t: 'Polaroids', s: polaroids.map((p) => p.caption).join(' · '), k: 'photos polaroid', sel: '.polaroids' }] : []),
@@ -149,7 +149,7 @@ const lifeSearch = [
 
     <section id="l-run" aria-labelledby="l-run-h">
       <div class="l-head"><span class="l-no">04</span><h2 id="l-run-h">Running</h2></div>
-      <div class="races" aria-label="Upcoming races">
+      {upcoming.length > 0 && <div class="races" aria-label="Upcoming races">
         {upcoming.map((r, i) => (
           <article class="nr race-card" id={`nr-${i}`} data-date={r.date}>
             <header class="rc-head">
@@ -167,7 +167,7 @@ const lifeSearch = [
             </div>
           </article>
         ))}
-      </div>
+      </div>}
 
       <div class="pb-block">
         <div class="l-sub-head"><span class="lab">personal bests</span></div>
