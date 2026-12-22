@@ -22,6 +22,11 @@
     {"name": "JW Marriott Hotel Surabaya", "brand": "JW Marriott", "chain": "Marriott", "tag": "JW", "city": "Surabaya", "country": "ID", "lat": -7.2575, "lon": 112.7521, "checkIn": "2024-05-24", "checkOut": "2024-05-25", "nights": 1},
     {"name": "The St. Regis Jakarta", "brand": "St. Regis", "chain": "Marriott", "tag": "ST. REGIS", "city": "Jakarta", "country": "ID", "lat": -6.225, "lon": 106.827, "checkIn": "2024-08-06", "checkOut": "2024-08-08", "nights": 2},
     {"name": "Raffles Jakarta", "brand": "Raffles", "chain": "Accor", "tag": "RAFFLES", "city": "Jakarta", "country": "ID", "lat": -6.2088, "lon": 106.8456, "checkIn": "2024-08-08", "checkOut": "2024-08-09", "nights": 1},
-    {"name": "Four Seasons Hotel Jakarta", "brand": "Four Seasons", "chain": "Four Seasons", "tag": "FOUR SEASONS", "city": "Jakarta", "country": "ID", "lat": -6.2088, "lon": 106.8456, "checkIn": "2024-08-09", "checkOut": "2024-08-10", "nights": 1}
+    {"name": "Four Seasons Hotel Jakarta", "brand": "Four Seasons", "chain": "Four Seasons", "tag": "FOUR SEASONS", "city": "Jakarta", "country": "ID", "lat": -6.2088, "lon": 106.8456, "checkIn": "2024-08-09", "checkOut": "2024-08-10", "nights": 1},
+    {"name": "DoubleTree by Hilton Singapore Robertson Quay", "brand": "DoubleTree by Hilton", "chain": "Hilton", "tag": "DOUBLETREE", "city": "Singapore", "country": "SG", "lat": 1.2966, "lon": 103.8547, "checkIn": "2026-10-24", "checkOut": "2026-10-25", "nights": 1},
+    {"name": "Thompson Shanghai Expo", "brand": "Thompson Hotels", "chain": "Hyatt", "tag": "THOMPSON", "city": "Shanghai", "country": "CN", "lat": 31.2304, "lon": 121.4737, "checkIn": "2026-12-03", "checkOut": "2026-12-04", "nights": 1},
+    {"name": "Hyatt on the Bund, Shanghai", "brand": "Hyatt Hotels", "chain": "Hyatt", "tag": "HYATT", "city": "Shanghai", "country": "CN", "lat": 31.2304, "lon": 121.4737, "checkIn": "2026-12-04", "checkOut": "2026-12-07", "nights": 3},
+    {"name": "Grand Hyatt Singapore", "brand": "Grand Hyatt", "chain": "Hyatt", "tag": "GRAND HYATT", "city": "Singapore", "country": "SG", "lat": 1.2966, "lon": 103.8547, "checkIn": "2026-12-12", "checkOut": "2026-12-13", "nights": 1},
+    {"name": "ibis Styles Johor Bahru City Centre", "brand": "ibis Styles", "chain": "Accor", "tag": "IBIS STYLES", "city": "Johor Bahru", "country": "MY", "lat": 1.46, "lon": 103.7634, "checkIn": "2026-12-16", "checkOut": "2026-12-17", "nights": 1}
   ]
 }

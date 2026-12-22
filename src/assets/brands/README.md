@@ -30,4 +30,4 @@ Sources (the marks are the brands' trademarks):
   to one colour).
 - `fourseasons.svg`: the tree, traced from a render of `src/assets/chains/fourseasons.svg` (English Wikipedia).
 
-Every brand stayed with so far has a logo. Sofitel's wordmark is unreadable at stamp size, so its mark is used instead.
+Every brand stayed with so far has a logo, except Thompson Hotels and Grand Hyatt, which show their printed names. Sofitel's wordmark is unreadable at stamp size, so its mark is used instead.
