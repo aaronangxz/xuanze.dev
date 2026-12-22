@@ -45,6 +45,7 @@
   date: "2026-10-25"
   time: "51:31"
   band: "#0B6FA8"
+  pb: true
   strava: "20718246618"
 - id: garmin-my-2026-10k
   name: Garmin Run Asia Series Malaysia
